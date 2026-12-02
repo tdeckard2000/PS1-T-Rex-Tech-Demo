@@ -1,5 +1,7 @@
 # PS1 T. rex Demo
 
+![Screenshot of the PS1 T. rex Demo](https://github.com/tdeckard2000/PS1-T-Rex-Tech-Demo/blob/main/screenShot.png?raw=true)
+
 Run the demo from this folder with a local web server. For example, if Python is installed, open PowerShell here and run:
 
 ```powershell
