@@ -7,3 +7,6 @@ py -m http.server 8000
 ```
 
 Then open [http://localhost:8000](http://localhost:8000) in a browser. Keep the server running while using the demo.
+
+
+I used Codex for this project.
