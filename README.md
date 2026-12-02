@@ -1,4 +1,4 @@
-# PS1 T. rex Demo
+# PS1 T. Rex Demo
 
 ![Screenshot of the PS1 T. rex Demo](https://github.com/tdeckard2000/PS1-T-Rex-Tech-Demo/blob/main/screenShot.png?raw=true)
 
