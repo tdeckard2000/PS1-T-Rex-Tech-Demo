@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#000000" />
+  <title>PlayStation T. rex Tech Demo</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <main class="presentation">
+    <section class="demo-window" aria-label="PlayStation T. rex tech demo">
+      <canvas id="screen" width="320" height="240" aria-label="Animated 3D PlayStation technology demonstration"></canvas>
+      <div class="window-controls">
+        <button id="help-toggle" class="window-button info-button" type="button" title="Show controls" aria-label="Show controls" aria-expanded="false">i</button>
+        <button id="reset" class="window-button reset" type="button" title="Restart demo" aria-label="Restart demo">↺</button>
+      </div>
+      <aside id="controls-help" class="controls-help" aria-hidden="true">
+        <div class="help-title">CONTROLS</div>
+        <div><span>W / S · ↑ / ↓</span><b>WALK</b></div>
+        <div><span>A / D · ← / →</span><b>TURN</b></div>
+        <div><span>SPACE</span><b>ROAR</b></div>
+        <div><span>G</span><b>GLARE</b></div>
+        <div><span>V</span><b>PS1 FX ON / OFF</b></div>
+        <div><span>Q</span><b>EGG</b></div>
+        <div><span>PAD · STICK</span><b>WALK / TURN</b></div>
+        <div><span>PAD · A / B</span><b>ROAR / GLARE</b></div>
+      </aside>
+    </section>
+  </main>
+  <script type="importmap">
+    {
+      "imports": {
+        "three": "https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js",
+        "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/"
+      }
+    }
+  </script>
+  <script type="module" src="main.js"></script>
+</body>
+</html>
