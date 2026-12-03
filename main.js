@@ -149,6 +149,7 @@ let elapsed = 0;
 let glareStart = -1;
 let rexBasePosition = new THREE.Vector3();
 let rexBaseYaw = 0;
+let rexApproachStart = -1;
 let lastFrame = performance.now();
 const frameDuration = 1000 / 30;
 const eggs = [];
@@ -168,8 +169,8 @@ function setIntroCamera() {
 function setRexCamera(bounds) {
   const size = bounds.getSize(new THREE.Vector3());
   const target = new THREE.Vector3(0, size.y * 0.49, 0);
-  // The source mesh runs along Z; this view keeps its head toward the left.
-  camera.position.copy(target).add(new THREE.Vector3(-8.3, 1.95, -2.35));
+  // Face the dinosaur head-on so its opening walk comes toward the screen.
+  camera.position.copy(target).add(new THREE.Vector3(0, 2.1, 10.5));
   camera.lookAt(target);
   camera.updateProjectionMatrix();
 }
@@ -279,18 +280,27 @@ function enterRex() {
   mode = 'rex';
   intro.visible = false;
   rex.visible = true;
+  canvas.classList.remove('rex-fade-in');
+  void canvas.offsetWidth;
+  canvas.classList.add('rex-fade-in');
   setRexCamera(new THREE.Box3().setFromObject(rex));
+  rex.rotation.y = 0;
+  rex.position.copy(rexBasePosition);
+  rex.position.z -= 3.2;
+  rexApproachStart = elapsed;
   beginWalk();
 }
 
 function restartDemo() {
   elapsed = 0;
   glareStart = -1;
+  rexApproachStart = -1;
   if (headBone && glareOffsetApplied) headBone.quaternion.multiply(lastGlareOffset.clone().invert());
   glareOffsetApplied = false;
   lastGlareOffset.identity();
   activeAction = null;
   controlsHelp.classList.remove('is-visible');
+  canvas.classList.remove('rex-fade-in');
   controlsHelp.setAttribute('aria-hidden', 'true');
   helpToggle.setAttribute('aria-expanded', 'false');
   if (mixer) mixer.stopAllAction();
@@ -414,6 +424,12 @@ function renderFrame(now) {
   if (mode === 'intro') {
     updateIntro(elapsed);
     if (elapsed >= 4.25) enterRex();
+  }
+  if (mode === 'rex' && rexApproachStart >= 0) {
+    const progress = THREE.MathUtils.clamp((elapsed - rexApproachStart) / 2.6, 0, 1);
+    const eased = progress * progress * (3 - 2 * progress);
+    rex.position.z = rexBasePosition.z - 3.2 * (1 - eased);
+    if (progress >= 1) rexApproachStart = -1;
   }
   if (headBone && glareOffsetApplied) {
     headBone.quaternion.multiply(lastGlareOffset.clone().invert());

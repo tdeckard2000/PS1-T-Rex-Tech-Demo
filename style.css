@@ -38,8 +38,16 @@ body {
   display: block;
   width: 100%;
   height: 100%;
+  opacity: 1;
   image-rendering: pixelated;
   image-rendering: crisp-edges;
+}
+
+#screen.rex-fade-in { animation: rex-fade-from-black 4s ease-in-out both; }
+
+@keyframes rex-fade-from-black {
+  from { opacity: 0; }
+  to { opacity: 1; }
 }
 
 .window-controls {
